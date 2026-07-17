@@ -466,11 +466,21 @@ body {
     width: 16px;
     height: 16px;
     fill: var(--text-muted);
-    transition: fill 0.3s;
+    transition: fill 0.3s, stroke 0.3s;
+}
+
+.social-icon[stroke] {
+    stroke: var(--text-muted);
+    fill: none;
 }
 
 .social-item:hover .social-icon {
     fill: var(--text-primary);
+}
+
+.social-item:hover .social-icon[stroke] {
+    stroke: var(--text-primary);
+    fill: none;
 }
 
 .social-handle {
