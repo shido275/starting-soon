@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Starting Soon</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Animated Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Glowing Futuristic Wave Lines (Background) -->
+    <div class="waves-container">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+    </div>
+
+    <!-- Holographic Scanner Lines -->
+    <div class="scanner-line"></div>
+
+    <!-- Scientific HUD Interface Overlay -->
+    <div class="hud-layer">
+        <!-- Top Left Status -->
+        <div class="hud-panel top-left">
+            <span class="hud-tag">// SYSTEM_STATUS</span>
+            <span class="hud-value active">ONLINE <span class="blink-dot"></span></span>
+            <span class="hud-code">SYS_ID: NEXUS-S275</span>
+        </div>
+
+        <!-- Top Right Coordinates -->
+        <div class="hud-panel top-right">
+            <span class="hud-tag">// LOCATION_COORDS</span>
+            <span class="hud-value" id="coords-display">0.0000 N, 0.0000 E</span>
+            <span class="hud-code">STABLE_GRID_ORBIT</span>
+        </div>
+
+        <!-- Bottom Left Data Stream -->
+        <div class="hud-panel bottom-left">
+            <span class="hud-tag">// TRANS-STREAM</span>
+            <span class="hud-code" id="hud-debug-console">INITIALIZING LINK...</span>
+        </div>
+
+        <!-- Bottom Right Watermark -->
+        <div class="hud-panel bottom-right">
+            <span class="hud-tag">// MODULE</span>
+            <span class="hud-value">STARTING_SOON</span>
+            <span class="hud-code">VER: 1.0.4 // RES: 1080P</span>
+        </div>
+
+        <!-- Decorative Corner Brackets -->
+        <div class="corner bracket-tl"></div>
+        <div class="corner bracket-tr"></div>
+        <div class="corner bracket-bl"></div>
+        <div class="corner bracket-br"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        <!-- Spaced Small Header -->
+        <div class="stream-package-tag">
+            <span class="dot"></span>
+            <span class="text">TRANSMISSION ENROUTE</span>
+            <span class="dot"></span>
+        </div>
+
+        <!-- Main Title with Glowing Typography -->
+        <h1 class="main-title" data-text="STREAM STARTING">STREAM STARTING</h1>
+
+        <!-- Futuristic Countdown Timer -->
+        <div class="timer-container">
+            <div class="timer-box">
+                <span id="countdown">30:00</span>
+            </div>
+            <!-- Outer rotating ring decoration -->
+            <div class="timer-ring"></div>
+            <div class="timer-ring-inner"></div>
+        </div>
+
+        <!-- Interactive progress bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </main>
+
+    <!-- Bottom Social Handles -->
+    <footer class="socials-container">
+        <!-- Twitter/X -->
+        <div class="social-item">
+            <svg class="social-icon" viewBox="0 0 24 24">
+                <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span class="social-handle" id="social-twitter">@YourUsername</span>
+        </div>
+
+        <!-- Twitch -->
+        <div class="social-item">
+            <svg class="social-icon" viewBox="0 0 24 24">
+                <path
+                    d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" />
+            </svg>
+            <span class="social-handle" id="social-twitch">twitch.tv/YourChannel</span>
+        </div>
+
+        <!-- YouTube -->
+        <div class="social-item">
+            <svg class="social-icon" viewBox="0 0 24 24">
+                <path
+                    d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.5 12 3.5 12 3.5s-7.518 0-9.388.553a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.553 9.388.553 9.388.553s7.518 0 9.388-.553a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+            <span class="social-handle" id="social-youtube">youtube.com/c/YourChannel</span>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
