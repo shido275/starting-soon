@@ -75,6 +75,32 @@ function initParticleEngine() {
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
+    // Pre-render glowing particle textures to offscreen canvases.
+    // This avoids creating radial gradients on every frame, which is heavy for OBS browser source.
+    const particleCache = {};
+    function preRenderParticle(hue) {
+        const offCanvas = document.createElement("canvas");
+        offCanvas.width = 64;
+        offCanvas.height = 64;
+        const offCtx = offCanvas.getContext("2d");
+
+        const grad = offCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, `hsla(${hue}, 85%, 80%, 1)`);
+        grad.addColorStop(0.4, `hsla(${hue}, 80%, 60%, 0.5)`);
+        grad.addColorStop(1, `hsla(${hue}, 80%, 50%, 0)`);
+
+        offCtx.fillStyle = grad;
+        offCtx.beginPath();
+        offCtx.arc(32, 32, 32, 0, Math.PI * 2);
+        offCtx.fill();
+
+        return offCanvas;
+    }
+
+    // Pre-render the two primary hues
+    particleCache[275] = preRenderParticle(275); // Purple
+    particleCache[190] = preRenderParticle(190); // Cyan
+
     // Particle Class
     class Particle {
         constructor() {
@@ -92,7 +118,7 @@ function initParticleEngine() {
             this.alpha = Math.random() * 0.5 + 0.1;
             this.fadeSpeed = Math.random() * 0.005 + 0.002;
             this.maxAlpha = Math.random() * 0.8 + 0.2;
-            this.hue = Math.random() > 0.3 ? 275 : 190; // Mostly purple (275), some cyan (190) glow
+            this.hue = Math.random() > 0.3 ? 275 : 190;
         }
 
         update() {
@@ -112,22 +138,20 @@ function initParticleEngine() {
         }
 
         draw() {
-            ctx.save();
-            ctx.beginPath();
-
-            // Create soft glowing circle
-            const gradient = ctx.createRadialGradient(
-                this.x, this.y, 0,
-                this.x, this.y, this.size * 2
-            );
-            gradient.addColorStop(0, `hsla(${this.hue}, 85%, 80%, ${this.alpha})`);
-            gradient.addColorStop(0.4, `hsla(${this.hue}, 80%, 60%, ${this.alpha * 0.5})`);
-            gradient.addColorStop(1, `hsla(${this.hue}, 80%, 50%, 0)`);
-
-            ctx.fillStyle = gradient;
-            ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
+            const cachedCanvas = particleCache[this.hue];
+            if (cachedCanvas) {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                const drawSize = this.size * 4; // diameter (radius is size * 2)
+                ctx.drawImage(
+                    cachedCanvas,
+                    this.x - drawSize / 2,
+                    this.y - drawSize / 2,
+                    drawSize,
+                    drawSize
+                );
+                ctx.restore();
+            }
         }
     }
 
